@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Course registration form for AI-Powered Full Stack Development">
+    <meta name="author" content="Student">
+    <title>Course Registration Form</title>
+    <style>
+         .topbar {
+            background-color: #333;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        .topbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 18px;
+            font-size: 14px;
+        }
+
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+        form {
+            background-color: #f5f0e8;
+            border: 2px solid #8b7355;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 1px auto 0 auto;
+            max-width: 100%;
+            box-sizing: border-box;
+            max-width: 520px;
+            margin-top: 5px;
+        }
+        .footer {
+            background-color: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+        .footer a {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Courses</a>
+        <a href="#">Contact</a>
+    </div>
+    <h1><center>AI-Powered Full Stack Development</center></h1>
+    <p><center>Semester 3 &mdash; Module 1 Registration Form</center></p>
+    <p><center>Please fill the form below. Fields marked with * are required.</center></p>
+
+    <form action="/submit-registration" method="post" autocomplete="on">
+        <fieldset>
+            <legend>Personal Details</legend>
+
+            <label for="fullname">Full Name *</label><br>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name"
+                   maxlength="50" size="30" required autofocus><br><br>
+    
+            <label for="email">Email Address *</label><br>
+            <input type="email" id="email" name="email" placeholder="usn@dsu.edu.in"
+                   pattern="[a-zA-Z0-9._%+-]+@dsu\.edu\.in" required>
+            <p>Format: usn@dsu.edu.in</p>
+
+            <label for="password">Password *</label><br>
+            <input type="password" id="password" name="password" maxlength="20" required>
+            <p>Minimum 6 characters recommended.</p>
+
+            <label for="phone">Mobile Number</label><br>
+            <input type="tel" id="phone" name="phone" placeholder="9876543210"
+                   pattern="[0-9]{10}" maxlength="10">
+            <p>10-digit mobile number only</p>
+
+            <label for="dob">Date of Birth</label><br>
+            <input type="date" id="dob" name="dob" min="1990-01-01" max="2010-12-31">
+            <br><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Preferences</legend>
+
+            <label>Gender</label><br>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            &nbsp;&nbsp;
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+            &nbsp;&nbsp;
+            <input type="radio" id="other" name="gender" value="other" checked>
+            <label for="other">Prefer not to say</label>
+            <br><br>
+            <label>Interests (select all that apply)</label><br>
+            <input type="checkbox" id="html" name="interests" value="html" checked>
+            <label for="html">HTML5</label><br>
+            <input type="checkbox" id="css" name="interests" value="css">
+            <label for="css">CSS / Responsive Design</label><br>
+            <input type="checkbox" id="js" name="interests" value="js">
+            <label for="js">JavaScript</label><br>
+            <input type="checkbox" id="backend" name="interests" value="backend">
+            <label for="backend">Backend / Databases</label>
+            <br><br>
+
+            <label for="semester">Semester</label><br>
+            <select id="semester" name="semester">
+                <option value="">-- Select Semester --</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3" selected>Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+            </select>
+            <br><br>
+
+            <label for="batch">Preferred Batch Time</label><br>
+            <select id="batch" name="batch" size="3">
+                <option value="morning">Morning (9 AM - 12 PM)</option>
+                <option value="afternoon" selected>Afternoon (1 PM - 4 PM)</option>
+                <option value="evening">Evening (5 PM - 8 PM)</option>
+            </select>
+            <br><br>
+
+            <label for="browser">Favourite Browser (type or choose)</label><br>
+            <input type="text" id="browser" name="browser" list="browsers" placeholder="Start typing...">
+            <datalist id="browsers">
+                <option value="Google Chrome">
+                <option value="Mozilla Firefox">
+                <option value="Microsoft Edge">
+                <option value="Safari">
+                <option value="Opera">
+            </datalist>
+            <br><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Additional Information</legend>
+
+            <label for="resume">Upload Resume / Photo</label><br>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,.jpg,.png">
+            <br><br>
+
+            <label for="start_month">Preferred Start Month</label><br>
+            <input type="month" id="start_month" name="start_month">
+            <br><br>
+
+            <label for="session_time">Preferred Session Time</label><br>
+            <input type="time" id="session_time" name="session_time">
+            <br><br>
+
+            <label for="experience">Years of Coding Experience</label><br>
+            <input type="number" id="experience" name="experience" min="0" max="20" step="1" value="0">
+            <br><br>
+
+            <label for="confidence">Confidence Level (0&ndash;10)</label><br>
+            <input type="range" id="confidence" name="confidence" min="0" max="10" step="1" value="5"
+                   oninput="document.getElementById('conf_out').value = this.value">
+            <output id="conf_out" for="confidence">5</output>
+            <br><br>
+
+            <label for="course_name">Course Name</label><br>
+            <input type="text" id="course_name" name="course_name" placeholder="Type the course name">
+            <br><br>
+
+            <label for="readonly_field">Registration ID (read only)</label><br>
+            <input type="text" id="readonly_field" name="reg_id" value="FSD-REG-2026" readonly>
+            <br><br>
+
+            <label for="disabled_field">Seat Status (disabled)</label><br>
+            <input type="text" id="disabled_field" name="seat" value="Available" disabled>
+            <br><br>
+        </fieldset>
+
+        <input type="submit" value="Submit Registration">
+        &nbsp;&nbsp;
+        <input type="reset" value="Reset Form">
+        &nbsp;&nbsp;
+        <input type="button" value="Save Draft" onclick="alert('Draft saved locally (demo only)')">
+
+    </form>
+    <div class="footer">
+        &copy; Dayananda Sagar University 2026<br>
+        
+    </div>
+
+
+</body>
+</html>
